@@ -1,0 +1,828 @@
+\pdfgentounicode=1
+\input{glyphtounicode}
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage{array,longtable,booktabs}
+\PassOptionsToPackage{hyphens}{url}
+\usepackage[hidelinks]{hyperref}
+\newif\ifhascleveref
+\IfFileExists{cleveref.sty}{\hasclevereftrue}{\hasclevereffalse}
+\ifhascleveref
+  \usepackage[capitalise,nameinlink]{cleveref}
+\else
+  \def\crefnamelem{Lemma}%
+  \def\crefnamethm{Theorem}%
+  \def\localref#1:#2\stopref{\csname crefname#1\endcsname~\ref{#1:#2}}%
+  \newcommand{\cref}[1]{\localref#1\stopref}%
+\fi
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\title{Prime divisors of the $p$-th power base in signature $(3,5,p)$}
+\author{Yitzchak Shmalo\thanks{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer
+Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Research done in partnership with Axia
+(BRAG Research Partnership).}}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We study primitive nonzero integer solutions of $a^5+b^p+c^3=0$ for primes $p\ge17$ outside $\{19,29,31,41,61,71,79,89,101,109\}$.
+If $b$ is even, we show that $30$ divides $b$ and give an explicit test forcing further
+prime divisors. The product of the distinct prime factors of $b$ has
+logarithm at least $(1/96-o(1))p^2$ in this case. If $b$ is odd,
+every prime divisor $\ell$ of $b$ satisfies $p\le(\ell+1)^4$, with a
+sharper bound depending on the residues of $p$ and $\ell$ modulo five. The proof compares the residual
+characters at all coefficient primes above $p$ on the real multiplication
+factors of a genus two Jacobian.
+\end{abstract}
+
+\noindent\textit{2020 Mathematics Subject Classification.} 11D41, 11F80, 11N05.
+
+\noindent\textit{Keywords.} Generalized Fermat equation, real multiplication, Galois representations, exponential sums.
+
+\section{Introduction}\label{sec:intro}
+Consider the generalized Fermat equation
+\begin{equation}\label{eq:fermat}
+                         a^5+b^p+c^3=0
+\end{equation}
+in nonzero integers with $\gcd(a,b,c)=1$. We call such a solution primitive.
+For an odd prime $p$ this convention includes $x^3+y^5=z^p$ by taking
+$(a,b,c)=(y,-z,x)$. A December 2026 preprint of OpenAI~\cite{OpenAIBeal}
+announces a proof of the Beal conjecture, which would exclude all primitive
+solutions of \eqref{eq:fermat}. The argument below is independent of that
+preprint and uses only the modular method. We study how the parity of $b$
+constrains its prime factors.
+
+Pacetti and Villagra Torcomian \cite[Theorems A and B]{PVT} give three alternatives
+for a residual representation attached to \eqref{eq:fermat} and exclude odd $b$
+divisible by $3$ or $5$ outside a finite set of exponents.
+Their irreducibility argument uses good reduction at $2$ when $b$ is odd.
+For even $b$, multiplicative reduction at $2$ instead singles out the
+reducible alternative. Our main idea is to match its characters at
+\emph{every} coefficient prime above $p$. This gives a congruence modulo
+the full ideal $(p)$, so the Weil bounds force many rational primes to divide $b$.
+For odd $b$ the irreducible alternatives instead give a lower bound on each
+prime factor through a norm calculation in a field of degree at most four.
+
+\leavevmode\phantomsection\label{nt:rad}Let $\operatorname{rad}(n)$ be the product of the primes dividing $n>0$.
+\leavevmode\phantomsection\label{nt:E}Write $\operatorname{dist}(x,p\mathbf Z)=
+\min_{k\in\mathbf Z}|x-kp|$. Put
+\[
+ \mathcal E=\{19,29,31,41,61,71,79,89,101,109\}.
+\]
+\leavevmode\phantomsection\label{nt:N}For a prime $\ell\ne5$, set $N_\ell=\ell$ if $\ell\equiv\pm1\pmod5$
+and $N_\ell=\ell^2$ otherwise.
+
+\begin{theorem}\label{thm:main}
+\leavevmode\phantomsection\label{nt:thm1}Let $p\ge17$ be prime with $p\notin\mathcal E$.
+For every primitive solution of \eqref{eq:fermat} with $b$ even, we have
+$30\mid b$. Moreover, every rational prime $\ell\nmid30p$ satisfying
+\begin{equation}\label{eq:test}
+             \operatorname{dist}(N_\ell+1,p\mathbf Z)>2\sqrt{N_\ell}
+\end{equation}
+divides $b$. In particular, uniformly over such solutions as $p\to\infty$,
+\begin{equation}\label{eq:rad}
+        \log\operatorname{rad}(|b|)\ \ge\ (1/96-o(1))p^2 .
+\end{equation}
+\end{theorem}
+
+For example, when $b$ is even and $p=43$ the primes $11,19,29,59,61$ split in
+$\mathbf Q(\sqrt5)$ and the distances in \eqref{eq:test} are
+$12,20,13,17,19$, respectively. Their squares exceed four times the
+corresponding primes. Thus $30\cdot11\cdot19\cdot29\cdot59\cdot61$ divides $b$.
+When $p=17$ the conclusion $30\mid b$ already excludes every even $b$
+coprime to either $3$ or $5$.
+
+\begin{theorem}\label{thm:odd}
+Let $p\ge17$ be prime with $p\notin\mathcal E$.
+For every primitive solution of \eqref{eq:fermat} with $b$ odd, we have
+$\gcd(b,30)=1$, and every prime $\ell\mid b$ satisfies
+\begin{equation}\label{eq:odd}
+                     N_p\le(\sqrt{N_\ell}+1)^4 .
+\end{equation}
+\end{theorem}
+
+In particular, when $p\equiv\pm2\pmod5$ and $\ell\equiv\pm1\pmod5$,
+\eqref{eq:odd} implies $\ell\ge(\sqrt p-1)^2$.
+For the classification of signatures known in 2024, see \cite[Table 1]{RG}.
+For related work on the branch $3\mid c$ and on the specializations
+called ghost solutions, see the preprints \cite{Ceccon,Jaswal}.
+Theorem C of \cite{PVT} treats $3\nmid c$ for sufficiently large $p$
+assuming a uniform large-image conjecture.
+Zhou \cite{Zhou} gives an approach by inter-universal Teichm\"uller theory
+with a reported bound $p\le264$ for this signature.
+Our results are independent of both the large-image conjecture and
+inter-universal Teichm\"uller theory. The divisibility conditions still allow
+bases with sufficiently many or sufficiently large prime divisors.
+
+\section{The representation and the dyadic prime}\label{sec:rep}
+
+Throughout the proof fix a prime $p\ge17$ outside $\mathcal E$ and a
+primitive solution $(a,b,c)$ of \eqref{eq:fermat}.
+\leavevmode\phantomsection\label{nt:K}Let $K=\mathbf Q(\sqrt5)$, $u=(1+\sqrt5)/2$, $\mathcal O_K=\mathbf Z[u]$,
+and $G_D=\operatorname{Gal}(\overline{\mathbf Q}/D)$ for a number field
+$D\subset\overline{\mathbf Q}$. The coordinates of a primitive solution
+\leavevmode\phantomsection\label{nt:t}are pairwise coprime by \eqref{eq:fermat}. Put
+\[
+ t=-a^5/c^3,\qquad t-1=b^p/c^3,\qquad
+ F_t(X)=5X^6-12X^5+10tX^3+t^2.
+\]
+\leavevmode\phantomsection\label{nt:J}Let $J$ be the Jacobian of $Y^2=F_t(X)$. We use the weight-two
+normalization of the plus system in \cite[\S\S2.3 and 7.1]{PVT}.
+The Jacobian is defined over $\mathbf Q$ and has real multiplication
+by $K$ over $K$. For each coefficient prime $\lambda\mid p$ of $K$,
+write $V_\lambda$ for the corresponding two-dimensional $K_\lambda$-factor
+of the rational Tate module of $J$, and $R_\lambda$ for its reduction
+over $\overline{\mathbf F}_p$. We take semisimplifications when describing
+constituents. Write $\chi$ for the mod $p$ cyclotomic character.
+
+We record the inputs from \cite[Theorem 2.1, \S3, Theorem 7.8 and its proof,
+and \S7.4, Case (3)]{PVT}.
+The determinant of $R_\lambda$ is $\chi$, and $R_\lambda$ is finite flat
+at the primes above $p$ and unramified outside $15p$. The conductor exponents
+at $(3)$ and $(\sqrt5)$ are at most three. For this upper bound one uses
+the characteristic-zero conductor bounds in \cite[\S3]{PVT}, which precede
+the irreducibility hypothesis in level lowering. Reduction cannot increase
+these exponents, since inertia invariants can only increase in dimension
+and the higher ramification groups have order prime to $p$.
+At a prime $\mathcal Q\nmid15p$ of norm $N$, the following hold.
+\begin{itemize}
+\item If $\mathcal Q\mid b$, multiplicative reduction gives residual
+arithmetic Frobenius eigenvalues $s,sN$ for some $s\in\{1,-1\}$.
+\item If $\mathcal Q\nmid b$, the common Frobenius trace
+\leavevmode\phantomsection\label{nt:AQ}$A_{\mathcal Q}\in\mathcal O_K$ on the compatible system has
+$|\tau(A_{\mathcal Q})|\le2\sqrt N$ for both real embeddings $\tau$,
+by good reduction and the Weil bounds.
+\end{itemize}
+Until the section on odd bases we assume $b$ even.
+In particular, since $2$ is inert in $K$ and $2\mid b$, the residual
+eigenvalues at $(2)$ are $s,4s$.
+
+We use two facts about characters. First, $K$ has narrow class number one.
+The Minkowski bound is $\sqrt5/2<2$, and $u$ has norm $-1$.
+Consequently the narrow ray group with finite part $3\sqrt5$ is
+\leavevmode\phantomsection\label{nt:F95}the quotient of $\mathbf F_9^*\times\mathbf F_5^*$ by the image of the
+totally positive units. Here $3$ is inert and $5$ ramifies in $K$.
+
+Second, we use Raynaud's finite-flat character theorem
+(Corollaire 3.4.4, as used in \cite[\S7]{DP} and \cite[\S6.2]{Cho}).
+\leavevmode\phantomsection\label{nt:xi}For a number field $D$ unramified at $p$, a character $\xi$ occurring as
+a one-dimensional constituent of a finite-flat representation at $v\mid p$
+has on local units the formula
+\begin{equation}\label{eq:digits}
+ \xi(\operatorname{rec}_v(x))=
+       \prod_{\tau:k_v\hookrightarrow\overline{\mathbf F}_p}
+                        \tau(\bar x)^{-r_\tau},\qquad r_\tau\in\{0,1\}.
+\end{equation}
+\leavevmode\phantomsection\label{nt:kv}Here $k_v$ is the residue field, $\bar x$ denotes reduction and reciprocity
+sends uniformizers to arithmetic Frobenius on the unramified quotient.
+Indeed the finite-flat theorem gives fundamental-character digits in
+$\{0,1\}$. The character is defined on the full decomposition group,
+so Frobenius invariance makes its level divide the residue degree.
+The digits are repeated to that degree in \eqref{eq:digits}.
+Subquotients are finite flat by schematic closure of subgroups and passage
+to the finite flat quotient over the valuation ring, after extending
+coefficients as needed. When two characters have product $\chi$, the digits
+add to one at each embedding. This follows by uniqueness of base-$p$ digits
+since even the sum of two such exponents is less than $|k_v|-1$.
+We identify the residue embeddings over all $v\mid p$ with the embeddings
+of $D$ into $\overline{\mathbf Q}_p$ by unramified lifting.
+
+\begin{lemma}\label{lem:dyadic}
+Under the hypotheses of \cref{thm:main}, $R_\lambda$ is reducible for
+every $\lambda\mid p$.
+\end{lemma}
+\begin{proof}
+Suppose $R_\lambda$ is irreducible over $\overline{\mathbf F}_p$.
+We apply \cite[Theorem A]{PVT}, including its elimination of Hilbert newforms.
+The range of $p$ in \cref{thm:main} avoids precisely its exceptions among
+primes at least $17$. It remains to exclude two kinds of congruences.
+
+\emph{Ghost specializations.}
+The two parameters $-1/8,9/8$ have conductor supported on $3,5$
+by the table in \cite[\S7.3]{PVT}. Their weight-two traces $A$ at $(2)$
+belong to $\mathcal O_K$ and have both absolute values at most $4$.
+A congruence would give $5-sA\equiv0$ at a prime over $p$.
+Write $5-sA=(m+n\sqrt5)/2$, where $m,n$ are integers of the same parity.
+Both conjugates are in $[1,9]$, so
+$2+|n|\sqrt5\le m\le18-|n|\sqrt5$. Substituting in $(m^2-5n^2)/4$
+gives all possible norms in the following table.
+\[
+\begin{array}{c|l}
+ |n|& \operatorname{N}_{K/\mathbf Q}(5-sA)\\ \hline
+ 0&1^2,2^2,\ldots,9^2\\
+ 1&5,11,19,29,41,55\\
+ 2&11,20,31\\
+ 3&9,19
+\end{array}
+\]
+None is divisible by $p$.
+
+\emph{Complex multiplication.}
+We need only that a Hilbert form with complex multiplication has a
+nontrivial quadratic self-twist. The twisting character is unramified
+outside $3,5$, since the forms in the proof of \cite[Theorem A]{PVT} have
+level supported there. Indeed at any other finite prime one may take a
+characteristic-zero coefficient place of different residue characteristic
+and use the unramified representation there. The self-twist persists
+on residual semisimplification.
+
+There are at most three nontrivial quadratic characters with this
+ramification by the narrow ray group above, since quadratic ramification
+at $3,5$ is tame. The characters of
+$L=K(\sqrt{-3})$ and $\mathbf Q(\zeta_5)$ over $K$, and their product,
+account for all three. Here $\zeta_5$ is a primitive fifth root of unity.
+\leavevmode\phantomsection\label{nt:F4}The prime $(2)$ splits in $L$ since $\mathbf F_4$ contains the cube roots
+of unity. It is inert in $\mathbf Q(\zeta_5)$ since $4\equiv-1\pmod5$.
+A self-twist nontrivial at $(2)$ would force the trace $5s$ to vanish
+modulo $p$. Thus the self-twist is the one associated to $L$.
+
+An intertwining operator for this twist has scalar square by Schur's
+\leavevmode\phantomsection\label{nt:GL}lemma and is nonscalar. Its two eigenspaces are stable under $G_L$
+and exchanged by elements outside $G_L$. Hence
+\[
+ R_\lambda|_{G_L}=\eta\oplus\eta^\sigma
+\]
+\leavevmode\phantomsection\label{nt:sigma}for a character $\eta$, where $\sigma$ denotes the nontrivial element of
+$\operatorname{Gal}(L/K)$ acting on characters by conjugation.
+
+At $3$ and $5$ the Swan conductor of $R_\lambda$ is at most one.
+Indeed a nontrivial wild inertia image has no fixed vector by
+semisimplicity on wild inertia and trivial determinant there. It therefore
+uses two of the three possible conductor units in the tame part.
+There is a unique prime of $L$ over each of these primes of $K$,
+with ramification index two at $3$ and unramified quadratic extension at $5$.
+Tame restriction multiplies the Swan conductor by the ramification index,
+as the positive upper ramification breaks scale by this index.
+The two characters have equal integral Swan conductors by conjugation,
+so each has Swan conductor at most one at $3$ and zero at $5$.
+By local reciprocity $\eta$ is therefore trivial on units congruent
+to $1$ modulo $3\sqrt5$ at these primes.
+
+\leavevmode\phantomsection\label{nt:beta}Let $\beta=(1+\sqrt{-15})/2$, so $\beta^2=\beta-4$.
+The ideals of $\beta$ and its conjugate $\bar\beta$ are the squares of
+the two distinct primes over $(2)$, since their sum as elements is $1$
+and their product is $4$. Choose the sign of $\sqrt{-15}$ so that $\eta$
+takes the Frobenius values $s,4s$ at these primes in that order.
+\leavevmode\phantomsection\label{nt:d2}Put $d=\beta^3/2$. Then
+\[
+ d-1=-3(\beta+2)/2,\qquad \beta+2=(5+\sqrt{-15})/2 .
+\]
+Thus $d\equiv1$ locally modulo $3\sqrt5$ at $3,5$. Its valuations at the
+two dyadic primes are $5,-1$, so the product of local character values
+away from $p$ is $s^5/(4s)=1/4$. There are no real places of $L$.
+
+In \eqref{eq:digits} for $\eta$, exactly one embedding above each embedding
+of $K$ has digit one, since $\eta^\sigma$ has the conjugate digits and
+$\eta\eta^\sigma=\chi|_{G_L}$. The two selected values of $d$ are each
+$\beta^3/2$ or $\bar\beta^3/2$. Global reciprocity applied to $d$
+therefore gives
+\[
+             \beta^{3j}\bar\beta^{6-3j}\equiv1\pmod{\mathcal P}
+\]
+for some $j\in\{0,1,2\}$ and some prime $\mathcal P$ of $L$ above $p$.
+For $j=1$ this implies $p\mid63$. Otherwise
+\[
+ p\mid \operatorname{N}_{\mathbf Q(\sqrt{-15})/\mathbf Q}(\beta^6-1)
+ =4^6-(\beta^6+\bar\beta^6)+1=4104=2^3\cdot3^3\cdot19 ,
+\]
+where $\beta^3=-3\beta-4$ gives $\beta^6+\bar\beta^6=-7$.
+Both possibilities contradict the range of $p$.
+\end{proof}
+
+\section{Quadratic characters and the primes above 3 and 5}\label{sec:chars}
+
+\begin{lemma}\label{lem:quadratic}
+For each $\lambda\mid p$ there is a character $\psi_\lambda$ of order
+dividing two, unramified outside $3,5$ at finite places, such that
+\[
+                 R_\lambda^{\mathrm{ss}}
+           =\psi_\lambda\oplus\chi\psi_\lambda .
+\]
+\end{lemma}
+\begin{proof}
+By \cref{lem:dyadic} and the determinant, the two constituents are
+$\psi$ and $\chi\psi^{-1}$ for some $\psi$. Their conductor exponents
+at $3,5$ are equal, hence at most one. Following the unit argument of
+\cite[\S6.2]{Cho}, apply reciprocity to $u^8=13+21u$.
+This unit is totally positive and congruent to $1$ modulo $3\sqrt5$.
+If the two digits of $\psi$ in \eqref{eq:digits}, taken over all primes
+above $p$, were different, one conjugate of $u^8$ would reduce to $1$.
+This contradicts $\operatorname{N}_{K/\mathbf Q}(u^8-1)=-45$.
+We may therefore interchange the constituents so that $\psi$ is
+unramified at every prime above $p$.
+
+\leavevmode\phantomsection\label{nt:psi35}Let $\psi_3,\psi_5$ be its local characters on residue units at $3,5$.
+The images of $u$ generate the two residue groups, since $u^4=-1$
+modulo $3$ and $u=3$ modulo $\sqrt5$. Reciprocity on the positive unit
+$u^2$ gives $\psi_3(u)^2\psi_5(u)^2=1$. Thus $\psi_3(u)^4=1$,
+$\psi_3(-1)=1$, and $\psi$ has order dividing four by the narrow ray
+group description.
+
+The value of $\psi$ at Frobenius at $(2)$ is $s$ or $4s$.
+The second choice requires $p\mid4^4-1=255$, leaving only $p=17$.
+For $p\ne17$, reciprocity on $2$ and $\psi_3(-1)=1$ imply
+$\psi_5(2)=\pm1$. Since $2$ generates $\mathbf F_5^*$, the relation
+from $u^2$ now gives $\psi_3(u)^2=1$ as well.
+
+When $p=17$, the prime is inert in $K$ and $\mathbf F_{17}$ contains all
+fourth roots of unity. The full semisimplified $17$-torsion of $J$ over
+$K$, after extension of scalars to $\overline{\mathbf F}_{17}$, consists
+of two copies of the same pair $\psi,\chi\psi^{-1}$. Indeed the two
+coefficient embeddings are related by the $17$-power map, which fixes
+both characters. Here one may take the span of a stable lattice under the
+integers of $K_\lambda$, since residual semisimplification is independent
+of the lattice. As $J$ is defined over $\mathbf Q$, conjugation by
+$\operatorname{Gal}(K/\mathbf Q)$ preserves the multiset of constituents.
+It fixes $\psi$, the only distinct constituent unramified at $17$.
+The nontrivial automorphism acts by cubing on the residue field at $3$,
+so by functoriality of reciprocity $\psi_3=\psi_3^3$. Again the relation
+from $u^2$ gives $\psi_5^2=1$. In either case $\psi^2=1$, as desired.
+\end{proof}
+
+\begin{lemma}\label{lem:local}
+\leavevmode\phantomsection\label{nt:ell3}Let $\ell\in\{3,5\}$. If the semisimplification of $R_\lambda$ on inertia
+above $\ell$ is $\epsilon\oplus\epsilon$ with $\epsilon^2=1$ for one
+$\lambda\mid p$, then $\ell\mid b$.
+\end{lemma}
+\begin{proof}
+Suppose $\ell\nmid b$. Normalize $v_\ell(\ell)=1$. By coprimality,
+$w=v_\ell(t)$ is zero, a positive multiple of five or a negative multiple
+of three, and $v_\ell(t-1)=\min(0,w)$.
+
+\emph{Potentially good reduction.}
+We use Liu's criterion in the explicit form given in the proof of
+\cite[Proposition 7.4]{PVT}. It suffices that all five expressions of
+condition (I) there be integral, or that those of (V) be integral with
+the first three of positive valuation. We give the substitutions also
+for $\ell\mid c$, where $v_\ell(t-1)<0$.
+\[
+\begin{array}{c|c|c|l}
+\ell&w&\text{condition}&\text{valuations in the stated order}\\ \hline
+5&w\ge0&\text{(I)}&\text{all nonnegative}\\
+5&w<0&\text{(I)}&5,\ 10,\ 5,\ 10,\ 0\\
+3&w>0&\text{(I)}&2w-1,\ 4w-7,\ w-3,\ 3w-4,\ 0\\
+3&w=0&\text{(V)}&12,\ 18,\ 27,\ 18,\ 9\\
+3&w<0&\text{(V)}&12,\ 18,\ 33,\ 18,\ 15
+\end{array}
+\]
+Indeed at $5$ with $w\ge0$ the denominators in (I) are units.
+For $w<0$ the expressions $17t+108$ and $23t+27$ have valuation $w$
+at either prime, and at $3$ we have $v_3(9t+16)=w+2$ since $w\le-3$.
+At $3$ with $w>0$, we have $w\ge5$, so both $17t+108$ and $23t+27$
+have valuation three. At $3$ with $w=0$, the quantities $17t+108$,
+$9t+16$ and $t-1$ are units. Thus $J$ has potentially good reduction
+in every case.
+
+\emph{From one coefficient component to the six roots.}
+Take a finite Galois extension of the local field giving good reduction.
+By the N\'eron mapping property, descent maps and endomorphisms extend
+to the abelian scheme. An inertia element $\gamma$ therefore acts on the
+geometric special fibre $D$ by a finite-order automorphism $h$ commuting
+with $K$ in the rational endomorphism algebra. Specialization identifies
+prime-to-$\ell$ torsion equivariantly. The image of $h$ on the rational
+$p$-adic Tate module has order prime to $p$, since an element of order
+$p$ would require a primitive $p$-th root as an eigenvalue, of degree
+$p-1>4$ over $\mathbf Q_p$.
+
+Both eigenvalues on $V_\lambda$ reduce to $\epsilon(\gamma)$.
+Reduction on roots of unity of order prime to $p$ is injective, so finite
+order gives $h=\epsilon(\gamma)$ on $V_\lambda$. The image of
+$h-[\epsilon(\gamma)]$ on $D$ has dimension at most one, since its
+rational Tate module is the image of that endomorphism and the kernel
+has dimension at least two over $\mathbf Q_p$.
+An elliptic image would inherit a unital action of $K$ up to isogeny.
+This is impossible. After clearing denominators a nonrational element
+would give an elliptic endomorphism with quadratic minimal polynomial
+of positive discriminant. The characteristic polynomial of an elliptic
+endomorphism has nonpositive discriminant, by nonnegativity of the degree
+form on all integral combinations with the identity. Hence
+$h=[\epsilon(\gamma)]$ on $D$, so inertia acts trivially on $J[2]$.
+
+Each unordered pair of distinct Weierstrass points gives a class in
+$J[2]$ by taking their difference, since twice either point is a fibre of
+the double cover. These classes are distinct. Equality for two pairs
+would give linearly equivalent effective divisors of degree two by cross
+addition. If distinct, these divisors must be canonical by Riemann--Roch,
+hence fibres of the double cover. Being supported on Weierstrass points,
+both would be double points, again giving the same unordered pair.
+Fixing all pairs fixes all six points. The roots of $F_t$ must therefore
+belong to the maximal unramified extension of the completion of $K$
+at $\ell$. The value group in question is $\mathbf Z$ at $3$ and
+$\tfrac12\mathbf Z$ at $5$.
+
+\emph{Valuations of roots.}
+We use the identity
+\begin{equation}\label{eq:disc}
+          \operatorname{disc}(F_t)=2^{12}3^6 5^5t^8(t-1)^2 .
+\end{equation}
+Indeed $F_t'=30X^2(X^3-2X^2+t)$ and $F_t$ reduces modulo this cubic to
+$-4X^4(X^2-X-1)$. The cubic takes value $t-1$ at both roots of the
+quadratic, so the resultant of $F_t$ and $F_t'$ is
+$30^6 t^4(-4)^3 t^4(t-1)^2$. Multiplying by $-1/5$ gives \eqref{eq:disc}.
+Scaling a sextic $F(X)$ to $AF(BX)$ multiplies its discriminant
+by $A^{10}B^{30}$.
+
+At $3$ with $3\mid a$, put $r=v_3(a)$. The Newton polygon has vertices
+$(0,10r),(5,1),(6,0)$, as $(3,5r)$ lies above the first segment.
+Five roots have valuation $2r-1/5$, a contradiction.
+Otherwise put $m=v_3(c)$ and $U=3^{3m}t$, a unit. The polynomial
+\[
+ 3^{6m}F_t(3^{-m}X)=5X^6-12\cdot3^m X^5+10UX^3+U^2
+\]
+has discriminant valuation six by \eqref{eq:disc}. Its roots are integral
+and reduce to two triple roots, since the quadratic in $X^3$ modulo $3$
+is separable. Six pairs therefore have difference of valuation at least
+one. This forces discriminant valuation at least twelve.
+
+\leavevmode\phantomsection\label{nt:m}At $5$ with $5\mid c$, put $m=v_5(c)$. The polynomial
+$5^{6m}F_t(5^{-m}X)$ has coefficient valuations $0,1,m,1$ in degrees
+$0,3,5,6$, so its Newton polygon has a single slope $1/6$, impossible
+in the stated value group. Otherwise put $r=v_5(a)$ and $U=5^{-5r}t$,
+a unit. The polynomial
+\[
+ 5^{-10r}F_t(5^{2r}X)=5^{1+2r}X^6-12X^5+10\cdot5^rUX^3+U^2
+\]
+has discriminant valuation five by \eqref{eq:disc}. Its Newton polygon
+gives five unit roots, all equal on reduction, and one root of valuation
+$-(1+2r)$. The five differences involving this last root cancel the
+contribution of the leading coefficient to the discriminant valuation.
+The other ten differences each have valuation at least $1/2$, giving
+discriminant valuation at least ten. This completes the contradiction.
+\end{proof}
+
+\section{A congruence modulo the full ideal}\label{sec:congr}
+
+\begin{proof}[Proof of the divisibility assertions of \cref{thm:main}]
+At $3$ and $5$ the cyclotomic character is unramified.
+Thus \cref{lem:quadratic} and \cref{lem:local} give $30\mid b$.
+In particular $v_\ell(t-1)\ge p$ for $\ell=3,5$, and $J$ has
+potentially multiplicative reduction there by \cite[Proposition 7.4]{PVT}.
+
+At each of these primes take a finite Galois extension giving toric
+reduction. The rational cocharacter space of the torus has dimension two
+over $\mathbf Q$ and hence dimension one over $K$, since real multiplication
+acts by extension to the N\'eron model. The inertia action commutes with
+$K$ and has finite image in $K^*$, so acts by signs. This same sign occurs
+on each $V_\lambda$. Indeed the $p$-adic Tate module of the torus is its
+cocharacter module tensored with $\mathbf Z_p(1)$, and embeds equivariantly
+in the Tate module of $J$. To see the inclusion, lift each geometric
+$p^n$-torsion point in the torus uniquely over the strict henselization
+using \'etaleness of multiplication by $p^n$ on the smooth N\'eron model.
+Uniqueness gives compatibility with transition maps, endomorphisms and
+inertia. The cyclotomic twist is trivial on inertia here.
+
+By \cref{lem:quadratic}, reducing this sign identifies the restriction
+of $\psi_\lambda$ to inertia for every $\lambda$. The quotient of any
+two such characters is unramified at every finite prime, hence trivial
+\leavevmode\phantomsection\label{nt:psi}by narrow class number one. Write $\psi$ for their common value.
+
+\leavevmode\phantomsection\label{nt:Q}Let $\mathcal Q\nmid15pb$ have norm $N$, and put
+$\delta=\psi(\operatorname{Frob}_{\mathcal Q})$. Since $p$ is unramified
+and the congruence holds at all $\lambda\mid p$, we have
+\[
+         \delta A_{\mathcal Q}\equiv N+1\pmod{p\mathcal O_K}.
+\]
+Both conjugates of the algebraic integer $(N+1-\delta A_{\mathcal Q})/p$
+therefore lie in
+\[
+             \left[\frac{N+1-2\sqrt N}{p},\frac{N+1+2\sqrt N}{p}\right].
+\]
+This interval must contain an integer. Otherwise subtracting the floor
+of the lower endpoint would give an algebraic integer with both conjugates
+in $(0,1)$, contradicting integrality of its norm. The primes above
+$\ell\nmid30p$ have norm $N_\ell$ by quadratic reciprocity, so
+\eqref{eq:test} forces $\ell\mid b$.
+\end{proof}
+
+\section{Counting the forced prime divisors}\label{sec:count}
+
+\leavevmode\phantomsection\label{nt:norm}We count only primes split in $K$. Write $\|y\|$ for distance to the
+nearest integer, and $e(y)=\exp(2\pi i y)$.
+
+\begin{lemma}\label{lem:distribution}
+As $p$ tends to infinity through the primes, the points
+\[
+             \left(\frac{\ell}{p^2},\frac{\ell+1}{p}\bmod1\right),
+ \qquad \ell\le p^2/16\ \text{prime},\quad \ell\equiv\pm1\pmod5,
+\]
+with masses $(\log\ell)/p^2$, converge in distribution to one half of
+Lebesgue measure on $[0,1/16]\times(\mathbf R/\mathbf Z)$.
+\end{lemma}
+\begin{proof}
+For the zero Fourier coefficient in the second variable, the prime
+number theorem in the two fixed progressions modulo $5$ gives the limit
+on each subinterval of the first variable. For any fixed nonzero integer
+$h$, expand the indicator of the two classes additively modulo $5$.
+The shift by one in the numerator contributes only a factor $e(h/p)$.
+Since higher prime powers contribute $O(p\log^2 p)$ before normalization,
+it suffices to show, uniformly for $x\le p^2$,
+\begin{equation}\label{eq:fourier}
+ \sum_{n\le x}\Lambda(n)e(\alpha n)=o(p^2),\qquad
+ \alpha=h/p+j/5,\quad j\in\{0,1,2,3,4\},
+\end{equation}
+where $\Lambda$ is the von Mangoldt function. The reduced denominator $q$
+of $\alpha$ is $p$ or $5p$ for all sufficiently large $p$.
+
+\leavevmode\phantomsection\label{nt:U}Here is a direct estimate using Vaughan's identity. Let $U=\lfloor
+p^{1/3}\rfloor$, using subscripts for truncations. With $\mu$ the M\"obius
+function, $\mathbf 1$ the constant function one and $*$ Dirichlet
+convolution, we have
+\[
+ \Lambda=\Lambda_{\le U}+\mu_{\le U}*\log
+ -\mu_{\le U}*\Lambda_{\le U}*\mathbf1
+ +\mu_{>U}*(\Lambda_{>U}*\mathbf1).
+\]
+Indeed $\log=\mathbf1*\Lambda$, so the last three terms sum to
+$\mu*\mathbf1*\Lambda_{>U}=\Lambda_{>U}$.
+The first term contributes $O(U\log p)$ to \eqref{eq:fourier}.
+For the next two, the product of the small variables is at most $U^2<q$,
+so the inner geometric sum has modulus at most $q$.
+Partial summation for the logarithm and $\Lambda(n)\le\log n$ give a
+combined bound $O(U^2q\log p)$.
+
+For the last term take rectangles $M<m\le2M$, $N<n\le2N$, where $M,N$
+are $U$ times nonnegative powers of two and $MN\le x$. Retain the cutoff
+$mn\le x$. The two coefficients have moduli at most $1$ and $2\log p$
+respectively, since $\sum_{d\mid n}\Lambda(d)=\log n$.
+For the sum $S$ over one rectangle, Cauchy--Schwarz in $m$ followed by
+expansion of the inner square gives
+\begin{align*}
+ |S|^2
+ &\ll MN\log^2 p\left(M+\sum_{1\le d\le N}
+                            \min(M,\|\alpha d\|^{-1})\right)\\
+ &\ll MN\log^2 p\,(1+N/q)(M+q\log q).
+\end{align*}
+Indeed each positive difference $d$ of two $n$ values arises at most $N$
+times, and their common $m$ range is an interval. The sum over $m$ is
+geometric, with the bound $M$ used at integral frequencies.
+Each block of $q$ consecutive differences runs through all residues
+in the numerator, giving the second estimate by the harmonic sum bound.
+Since $MN\le p^2$, $M,N\le p^2/U$ and $p\le q\le5p$, this bounds
+$|S|^2$ by $O(p^4\log^3 p/U)$. Summing the square roots over
+$O(\log^2 p)$ rectangles proves \eqref{eq:fourier}.
+Approximation by trigonometric polynomials on the circle and by step
+functions on the first interval now gives the stated convergence.
+\end{proof}
+
+\begin{proof}[Proof of \eqref{eq:rad}]
+For split primes the test \eqref{eq:test} is exactly the condition
+$\|y\|>2\sqrt v$ on the points $(v,y)$ of \cref{lem:distribution}.
+Its boundary has area zero, so the limiting mass in this region is
+\[
+             \frac12\int_0^{1/16}(1-4\sqrt v)\,dv=\frac1{96}.
+\]
+Removing primes dividing $30p$ costs at most $\log(30p)$ in the
+unnormalized sum of logarithms. All other primes counted divide $b$,
+which gives \eqref{eq:rad}.
+\end{proof}
+
+\section{Odd bases}\label{sec:odd}
+
+\begin{proof}[Proof of \cref{thm:odd}]
+Now let $b$ be odd. Theorem B of \cite{PVT} gives $\gcd(b,30)=1$.
+The inputs about $J$ and $R_\lambda$ at the start of the paper apply
+with good reduction at $(2)$.
+
+\emph{Irreducibility.}
+We include a verification of the dyadic irreducibility needed here
+(cf.\ \cite[Corollary 7.7]{PVT}). Exactly one of $a,c$ is even.
+When $m=v_2(c)>0$, put $U=2^{3m}t$. Substitution of
+$x=2^{-m}X$, $y=2^{-3m}(X^3+U+2Y)$ in $y^2=F_t(x)$ gives
+\[
+ Y^2+(X^3+U)Y=X^6-3\cdot2^mX^5+2UX^3 .
+\]
+Modulo two, a zero of the $Y$ derivative has $X^3=1$, hence $Y=1$
+and nonzero $X$ derivative. In the chart $(1/X,Y/X^3)$ the derivative
+in the second variable is nonzero at infinity. Over $\mathbf F_4$ there
+are two points at zero, one at each nonzero $X$, and two at infinity,
+since $Z^2+Z=1$ has two roots there.
+
+When $r=v_2(a)>0$, put $U=2^{-5r}t$ and substitute
+$x=2^{2r}X$, $y=2^{5r}(U+2Y)$. We obtain
+\[
+ Y^2+UY=5\cdot2^{2r-2}X^6-3X^5+5\cdot2^{r-1}UX^3.
+\]
+The reduction is $Y^2+Y=X^5$ after replacing $Y$ by $Y+X^3$ if $r=1$.
+The affine curve is smooth, and the reciprocal chart has equation
+$Z^2+W^3 Z=W$ with $W=1/X$, $Z=Y/X^3$, smooth at its unique point
+above $W=0$. There are five points over $\mathbf F_4$, since the fifth
+power permutes this field. In both cases the two charts give a finite
+flat double cover of the projective line, so the smooth reductions
+compute the trace on $J$.
+
+Thus the full Frobenius trace at $(2)$ is $-2$ or $0$. It is the sum
+of the compatible trace $A$ and its conjugate. Since $A\in\mathcal O_K$
+and both absolute values are at most four, we have
+$A=k+n\sqrt5$ with $k\in\{-1,0\}$ and $n\in\{0,1,-1\}$.
+If $R_\lambda$ were reducible, the unit argument in the proof of
+\cref{lem:quadratic}, up to the order-four bound, would apply unchanged.
+The trace would reduce to $z+4z^{-1}$ for a fourth root of unity $z$.
+For $z=\pm1$ the norm table in \cref{lem:dyadic} excludes this.
+Otherwise $p$ divides the norm of $A^2+9$, one of $81,196,100,205$.
+Its only possible prime factor above $13$ is $41\in\mathcal E$.
+This proves irreducibility.
+
+\emph{Comparison at a prime of $b$.}
+\leavevmode\phantomsection\label{nt:ell6}Fix $\ell\mid b$. For $\ell=p$ the desired inequality is immediate.
+Otherwise let $\mathcal Q$ be a prime over $\ell$ in $K$, of norm
+$N=N_\ell$. The eigenvalues of $R_\lambda$ at $\mathcal Q$ are $s,sN$
+for a sign $s$. Apply \cite[Theorem A]{PVT}.
+In the ghost case the trace $A'$ at $\mathcal Q$ of the corresponding
+specialization satisfies the Weil bounds at both embeddings.
+The nonzero algebraic integer $N+1-sA'$ is divisible by a prime over $p$
+in $K$, so
+\[
+ N_p\le\left|\operatorname{N}_{K/\mathbf Q}(N+1-sA')\right|
+                  \le(\sqrt N+1)^4 .
+\]
+
+In the remaining case take the quadratic self-twist of the CM form.
+The CM extension $L/K$ is totally imaginary, so the ray group computation
+in \cref{lem:dyadic} leaves $K(\sqrt{-3})$ and $\mathbf Q(\zeta_5)$,
+as the product character gives a totally real extension.
+If $\mathcal Q$ is inert in $L$, its trace is zero, so $p\mid N+1$,
+giving $N_p\le p^2\le(N+1)^2$. Suppose it splits.
+As before, $R_\lambda|_{G_L}=\eta\oplus\eta^\sigma$, now with
+$\sigma$ complex conjugation. Choose a prime $\mathcal R$ over
+$\mathcal Q$ with $\eta(\operatorname{Frob}_{\mathcal R})=s$.
+
+Both choices of $L$ have class number one. Their absolute discriminants
+are at most $225$ and $125$, respectively, by the product basis of the
+two quadratic orders of discriminants $5,-3$ in the first case and the
+cyclotomic order in the second. The Minkowski bound
+$(4/\pi)^2(4!/4^4)\sqrt{|\operatorname{disc}(L)|}$ is less than three
+and two respectively. In the first case no ideal has norm two since
+\leavevmode\phantomsection\label{nt:R}$2$ is inert in $K$. Write $\mathcal R=(\alpha)$.
+
+\leavevmode\phantomsection\label{nt:rL}Let $r=3$ for $L=K(\sqrt{-3})$ and $r=5$ for $L=\mathbf Q(\zeta_5)$.
+Among the primes of $K$ over $3,5$ the one above $r$ ramifies in $L/K$
+and the other is inert. For the cyclotomic case the latter assertion
+follows from $9\equiv-1\pmod5$. The Swan argument in \cref{lem:dyadic}
+bounds the conductor exponent of $\eta$ by two at the ramified prime
+and one at the inert prime. On local units at either prime,
+$\eta(\operatorname{rec}(x\sigma(x)))=1$ by $\eta\eta^\sigma=\chi|_{G_L}$
+and functoriality.
+
+\leavevmode\phantomsection\label{nt:d6}Set $d=2r$. At the inert prime the residue field of $K$ has order
+$d-1$ (five or nine), so $\alpha^d$ reduces to the residue norm of
+$\alpha$. At the ramified prime $\alpha\equiv\sigma(\alpha)$ modulo
+the maximal ideal, whence $\alpha^r\equiv\sigma(\alpha)^r$ modulo its
+square by the binomial formula. Thus $\alpha^d$ agrees with
+$\alpha^r\sigma(\alpha^r)$ modulo that square. It follows that
+$\eta$ is trivial on the local reciprocity images of $\alpha^d$ at
+both primes. At $\mathcal R$ the value is $s^d=1$, and at all other
+places away from $p$ it is also one.
+
+By \eqref{eq:digits} and global reciprocity,
+$\Omega^d\equiv1$ at a prime of $L$ above $p$, where $\Omega$ is
+the product of the two conjugates of $\alpha$ selected by the digits.
+Indeed both fields are Galois over $\mathbf Q$, and exactly one
+embedding over each embedding of $K$ is selected. Consequently
+$\Omega\sigma(\Omega)=\operatorname{N}_{L/\mathbf Q}(\alpha)=N$.
+Every conjugate of $\Omega$ has absolute value $\sqrt N$.
+In both cases $L$ contains all $d$-th roots of unity. Hence some such
+root $\zeta$ makes $\Omega-\zeta$ divisible by a prime of $L$ above $p$.
+Its norm is nonzero since $N>1$, and the prime has norm at least $N_p$.
+This gives
+\[
+ N_p\le \left|\operatorname{N}_{L/\mathbf Q}(\Omega-\zeta)\right|
+                   \le(\sqrt N+1)^4 ,
+\]
+as required.
+\end{proof}
+
+\section*{Open problems}
+\begin{enumerate}
+\item Can one exclude the reducible case when $30\mid b$?
+The two local obstructions in \cref{lem:local} both cease to apply there.
+\item Can the ten exceptional exponents be treated by a dyadic comparison
+on the full list of surviving forms? The trichotomy used in
+\cref{lem:dyadic} omits them.
+\item Can one strengthen \eqref{eq:odd} by using several primes of $b$
+simultaneously? Our norm argument treats each prime separately.
+\item Can one restrict the possible traces inside the Weil interval?
+The distance test uses only integrality and the endpoints of that interval.
+\item Can one obtain an upper bound for the radical of $b$ that conflicts
+with \eqref{eq:rad}? The lower bound alone allows arbitrarily large bases.
+\end{enumerate}
+
+\section*{Code and data availability}
+{\sloppy No computer code is used in the proofs. The source files and the compiled paper are at
+\url{https://github.com/yspennstate/prime-divisors-of-the-p-th-power-base-in-signature-3-5-p}.
+The agents kept their notes in Math Brain, whose method is described at
+\url{https://github.com/yspennstate/math-brain-public}.
+The Math Brain research atlas is at \url{https://yspennstate.github.io/math-brain/}.\par}
+
+\section*{Acknowledgments}
+This work was done by multiple AI agents, Claude (Anthropic) and Codex (OpenAI), connected to Math
+Brain~\cite{MathBrainRepo} and working inside the Brain framework~\cite{BrainFramework}; see also the Math Brain
+paper~\cite{MathBrainPaper}.
+
+\section*{Funding}
+The research presented in this paper was supported by the European Research Council (ERC) under the European Union's
+Horizon Europe research and innovation program (grant agreement No.~101041711). It was also supported by the Simons
+Foundation as part of the Collaboration on the Mathematical and Scientific Foundations of Deep Learning,
+by Convex Nexus Capital, by the Israel Science Foundation (grant number 2258/19 and ISF Grant 4101/25), and by Axia
+through the BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its
+education credits program (credit 530550103).
+
+\section*{Declaration of competing interest}
+The author holds equity in Heights Labs and in Convex Nexus Capital and has a management role at Convex Nexus Capital.
+Convex Nexus Capital is included in the funding declaration above.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+This paper is part of a research project on AI systems working on open problems in mathematics. The author chose the
+project, its goals and its list of problems, from which the generalized Fermat equation of signature $(3,5,p)$ was taken. Results known before this work are
+those of Pacetti and Villagra Torcomian, Chocian and the other references, as cited; the two prime-divisor theorems and their proofs are new. An OpenAI Codex agent (model gpt-6.3-astra, reasoning effort
+ultra) developed the dyadic character argument and the prime count and wrote the paper. A second Codex agent (model gpt-6.3-astra, reasoning effort ultra), working independently, derived the local obstruction at $3$ and $5$ and the odd-base argument,
+and the two agents checked each other's manuscripts line by line until both accepted the present text. Two further Codex
+agents (gpt-6.3-astra) checked the proof of each theorem independently as referees. A further agent checked every
+cited source against its published record and prepared the table of notation. A Claude agent (Opus 5.5) checked the
+final manuscript text before release. No proof assistant was used.
+The human author directed and authorized the release of this paper, stands behind every mathematical claim, citation
+and any remaining error, and assumes full and sole scholarly responsibility.
+
+\begin{thebibliography}{OAI}
+\bibitem[Ce]{Ceccon} M.~Ceccon, \emph{Finite auxiliary-prime support on the
+$3\mid c$ branch of the generalized Fermat equation of signature $(5,p,3)$},
+Zenodo preprint, 2026. \url{https://doi.org/10.5281/zenodo.21974185}
+\bibitem[CK]{DP} I.~Chen and A.~Koutsianas, \emph{Darmon's program: a survey},
+arXiv:2507.15149, 2025.
+\bibitem[Ch]{Cho} P.~Chocian, \emph{The primitive generalized Fermat equation
+$x^3+y^5=z^7$: a computer-assisted proof}, arXiv:2609.26996, 2026.
+\bibitem[Ja]{Jaswal} M.~Jaswal, \emph{Real multiplication and the generalized
+Fermat equation $x^5+y^3=z^p$}, Zenodo preprint, 2026.
+\url{https://doi.org/10.5281/zenodo.23149238}
+\bibitem[PV]{PVT} A.~Pacetti and L.~Villagra Torcomian,
+\emph{On the generalized Fermat equation of signature $(5,p,3)$},
+arXiv:2512.17845, 2025.
+\bibitem[RG]{RG} A.~Ratcliffe and B.~Grechuk, \emph{Generalised Fermat
+equation: a survey of solved cases}, Expos. Math. \textbf{43} (2025), 125688. \url{https://doi.org/10.1016/j.exmath.2025.125688}
+\bibitem[Zh]{Zhou} Z.-P.~Zhou, \emph{Inter-universal Teichm\"uller theory
+and explicit Diophantine results over the rational numbers II},
+arXiv:2510.05448, 2025.
+\bibitem[OAI]{OpenAIBeal} OpenAI, \emph{Beal's conjecture and primes of order three},
+preprint, December 2026. \url{https://github.com/openai/math}
+\bibitem[MB1]{MathBrainRepo} Y.~Shmalo, \emph{Math research brain}, public description of the method, 2026.
+\url{https://github.com/yspennstate/math-brain-public}
+\bibitem[MB2]{MathBrainPaper} Y.~Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical
+research}, 2026. \url{https://doi.org/10.5281/zenodo.24156239}, \url{https://github.com/yspennstate/math-brain-shared-auditable-memory}
+\bibitem[BF]{BrainFramework} Y.~Shmalo, \emph{Brain Framework}, public description of the method, 2026.
+\url{https://github.com/yspennstate/brain-framework-public}
+\end{thebibliography}
+\clearpage
+\section*{Table of notation}\label{sec:notation}
+\setlength{\LTpre}{4pt}
+\renewcommand{\arraystretch}{1.18}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.20\textwidth}>{\raggedright\arraybackslash}p{0.37\textwidth}>{\raggedright\arraybackslash}p{0.12\textwidth}>{\raggedright\arraybackslash}p{0.23\textwidth}@{}}
+\toprule
+Symbol & Meaning & Section & Defined in\\
+\midrule
+\endfirsthead
+\toprule
+Symbol & Meaning & Section & Defined in\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+$(a,b,c)$ & primitive nonzero integer solution of $a^5+b^p+c^3=0$ & \mbox{\cref{sec:intro}} & (\ref*{eq:fermat}), \mbox{\hyperref[eq:fermat]{p.~\pageref*{eq:fermat}}}\\
+$p$ & prime exponent with $p\ge17$ and $p\notin\mathcal E$ & \mbox{\cref{sec:intro}} & \nameCref{thm:main}~\ref*{thm:main}, \mbox{\hyperref[nt:thm1]{p.~\pageref*{nt:thm1}}}\\
+$\operatorname{rad}(n)$ & product of distinct prime divisors of $n>0$ & \mbox{\cref{sec:intro}} & setup, \mbox{\hyperref[nt:rad]{p.~\pageref*{nt:rad}}}\\
+$\operatorname{dist}(x,p\mathbf Z)$ & distance from $x$ to the nearest multiple of $p$ & \mbox{\cref{sec:intro}} & setup, \mbox{\hyperref[nt:E]{p.~\pageref*{nt:E}}}\\
+$\mathcal E$ & exceptional set of ten prime exponents & \mbox{\cref{sec:intro}} & setup, \mbox{\hyperref[nt:E]{p.~\pageref*{nt:E}}}\\
+$N_\ell$ & norm $\ell$ if $\ell\equiv\pm1\pmod5$, else $\ell^2$ & \mbox{\cref{sec:intro}} & setup, \mbox{\hyperref[nt:N]{p.~\pageref*{nt:N}}}\\
+$\ell$ (even base) & rational prime not dividing $30p$ tested by (\ref*{eq:test}) & \mbox{\cref{sec:intro}} & \nameCref{thm:main}~\ref*{thm:main}, \mbox{\hyperref[nt:thm1]{p.~\pageref*{nt:thm1}}}\\
+$K$, $u$, $\mathcal O_K$ & real quadratic field $\mathbf Q(\sqrt5)$, unit $(1+\sqrt5)/2$, integer ring & \mbox{\cref{sec:rep}} & opening line, \mbox{\hyperref[nt:K]{p.~\pageref*{nt:K}}}\\
+$G_D$ & absolute Galois group of a number field $D$ & \mbox{\cref{sec:rep}} & opening line, \mbox{\hyperref[nt:K]{p.~\pageref*{nt:K}}}\\
+$t$, $F_t(X)$ & ratio $-a^5/c^3$ and hyperelliptic sextic polynomial & \mbox{\cref{sec:rep}} & opening para., \mbox{\hyperref[nt:t]{p.~\pageref*{nt:t}}}\\
+$J$, $\lambda$ & Jacobian of $Y^2=F_t(X)$ and coefficient prime above $p$ & \mbox{\cref{sec:rep}} & first para., \mbox{\hyperref[nt:J]{p.~\pageref*{nt:J}}}\\
+$V_\lambda$, $R_\lambda$, $\chi$ & $K_\lambda$-Tate factor, semisimplified mod-$p$ reduction, cyclotomic character & \mbox{\cref{sec:rep}} & first para., \mbox{\hyperref[nt:J]{p.~\pageref*{nt:J}}}\\
+$A_{\mathcal Q}$, $\tau$ & compatible Frobenius trace in $\mathcal O_K$ and real embedding of $K$ & \mbox{\cref{sec:rep}} & after \nameCref{sec:rep}, \mbox{\hyperref[nt:AQ]{p.~\pageref*{nt:AQ}}}\\
+$\mathbf F_9^*\times\mathbf F_5^*$ & product of residue unit groups at primes above $3$ and $5$ & \mbox{\cref{sec:rep}} & ray group, \mbox{\hyperref[nt:F95]{p.~\pageref*{nt:F95}}}\\
+$\xi$, $\operatorname{rec}_v$, $r_\tau$ & unramified character, local reciprocity map, embedding exponent & \mbox{\cref{sec:rep}} & reciprocity, \mbox{\hyperref[nt:xi]{p.~\pageref*{nt:xi}}}\\
+$k_v$, $\bar x$ & residue field at place $v$ and reduction of $x$ & \mbox{\cref{sec:rep}} & reciprocity, \mbox{\hyperref[nt:kv]{p.~\pageref*{nt:kv}}}\\
+$\mathbf F_4$ & residue field at the prime $(2)$ of $L$ & \mbox{\cref{sec:rep}} & proof, \mbox{\hyperref[nt:F4]{p.~\pageref*{nt:F4}}}\\
+$G_L$ & absolute Galois group of the quadratic extension $L$ & \mbox{\cref{sec:rep}} & proof, \mbox{\hyperref[nt:GL]{p.~\pageref*{nt:GL}}}\\
+$\eta$, $\sigma$ & character on $G_L$ and nontrivial automorphism of $K/\mathbf Q$ & \mbox{\cref{sec:rep}} & proof, \mbox{\hyperref[nt:sigma]{p.~\pageref*{nt:sigma}}}\\
+$\beta$ & algebraic integer $(1+\sqrt{-15})/2$ with $\beta^2=\beta-4$ & \mbox{\cref{sec:rep}} & proof, \mbox{\hyperref[nt:beta]{p.~\pageref*{nt:beta}}}\\
+$d$ (Sec.~2) & auxiliary algebraic number $\beta^3/2$ & \mbox{\cref{sec:rep}} & proof, \mbox{\hyperref[nt:d2]{p.~\pageref*{nt:d2}}}\\
+$\psi_3,\psi_5$ & local characters on residue units at $3$ and $5$ & \mbox{\cref{sec:chars}} & proof, \mbox{\hyperref[nt:psi35]{p.~\pageref*{nt:psi35}}}\\
+$\ell$ (Sec.~3) & prime in $\{3,5\}$ tested for local obstruction & \mbox{\cref{sec:chars}} & \nameCref{lem:local}~\ref*{lem:local}, \mbox{\hyperref[nt:ell3]{p.~\pageref*{nt:ell3}}}\\
+$m$ & $5$-adic valuation $v_5(c)$ when $5$ divides $c$ & \mbox{\cref{sec:chars}} & proof, \mbox{\hyperref[nt:m]{p.~\pageref*{nt:m}}}\\
+$\psi$ & common global quadratic character from narrow class number one & \mbox{\cref{sec:congr}} & proof, \mbox{\hyperref[nt:psi]{p.~\pageref*{nt:psi}}}\\
+$\mathcal Q$, $N$, $\delta$ & prime of $K$ coprime to $15pb$, its norm, and $\psi(\operatorname{Frob}_{\mathcal Q})$ & \mbox{\cref{sec:congr}} & proof, \mbox{\hyperref[nt:Q]{p.~\pageref*{nt:Q}}}\\
+$\|y\|$ & distance from real number $y$ to the nearest integer & \mbox{\cref{sec:count}} & opening line, \mbox{\hyperref[nt:norm]{p.~\pageref*{nt:norm}}}\\
+$U$ & truncation parameter in Vaughan's identity & \mbox{\cref{sec:count}} & proof, \mbox{\hyperref[nt:U]{p.~\pageref*{nt:U}}}\\
+$\ell$ (odd base) & rational prime dividing an odd $p$-th power base $b$ & \mbox{\cref{sec:odd}} & proof, \mbox{\hyperref[nt:ell6]{p.~\pageref*{nt:ell6}}}\\
+$\mathcal R$, $\alpha$ & split prime ideal above $\mathcal Q$ and its generator & \mbox{\cref{sec:odd}} & proof, \mbox{\hyperref[nt:R]{p.~\pageref*{nt:R}}}\\
+$r$, $L$ & auxiliary prime $r\in\{3,5\}$ and CM field $K(\sqrt{-3})$ or $\mathbf Q(\zeta_5)$ & \mbox{\cref{sec:odd}} & proof, \mbox{\hyperref[nt:rL]{p.~\pageref*{nt:rL}}}\\
+$d$ (Sec.~6) & even exponent $2r$ clearing local units at inert and ramified primes & \mbox{\cref{sec:odd}} & proof, \mbox{\hyperref[nt:d6]{p.~\pageref*{nt:d6}}}\\
+\end{longtable}
+\end{document}
